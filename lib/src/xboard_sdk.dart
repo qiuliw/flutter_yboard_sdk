@@ -16,6 +16,10 @@ import 'api/interfaces/ticket_api.dart';
 import 'api/interfaces/config_api.dart';
 import 'api/interfaces/payment_api.dart';
 import 'api/interfaces/auth_api.dart';
+import 'api/interfaces/real_name_api.dart';
+import 'api/interfaces/ip_commerce_api.dart';
+import 'panels/xboard/apis/xboard_real_name_api.dart';
+import 'panels/xboard/apis/xboard_ip_commerce_api.dart';
 
 /// XBoard SDK主类
 /// 提供对XBoard API的统一访问接口
@@ -41,6 +45,8 @@ class XBoardSDK {
   ConfigApi? _configApi;
   PaymentApi? _paymentApi;
   AuthApi? _authApi;
+  RealNameApi? _realNameApi;
+  IpCommerceApi? _ipCommerceApi;
 
   bool _isInitialized = false;
 
@@ -210,6 +216,18 @@ class XBoardSDK {
   AuthApi get auth {
     _checkInitialized();
     return _authApi ??= _apiFactory.createAuthApi();
+  }
+
+  /// 实名认证（Yboard RealName 插件）
+  RealNameApi get realName {
+    _checkInitialized();
+    return _realNameApi ??= XBoardRealNameApi(_httpService);
+  }
+
+  /// 落地 IP 商城（Yboard IpCommerce 插件）
+  IpCommerceApi get ipCommerce {
+    _checkInitialized();
+    return _ipCommerceApi ??= XBoardIpCommerceApi(_httpService);
   }
 
   /// 获取基础URL

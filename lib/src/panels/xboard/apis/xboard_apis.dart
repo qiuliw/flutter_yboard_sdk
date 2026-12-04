@@ -23,3 +23,5 @@ export 'xboard_app_api.dart';
 export 'xboard_payment_api.dart';
 export 'xboard_send_email_code_api.dart';
 export 'xboard_reset_password_api.dart';
+export 'xboard_real_name_api.dart';
+export 'xboard_ip_commerce_api.dart';
