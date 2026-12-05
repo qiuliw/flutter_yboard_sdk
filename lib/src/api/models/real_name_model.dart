@@ -1,7 +1,6 @@
 class RealNameStatus {
   final bool required;
   final bool verified;
-  final bool requiredForExclusive;
   final String? realName;
   final String? idNumberMask;
   final int? verifiedAt;
@@ -9,7 +8,6 @@ class RealNameStatus {
   const RealNameStatus({
     required this.required,
     required this.verified,
-    this.requiredForExclusive = false,
     this.realName,
     this.idNumberMask,
     this.verifiedAt,
@@ -19,8 +17,6 @@ class RealNameStatus {
     return RealNameStatus(
       required: json['required'] == true,
       verified: json['verified'] == true,
-      requiredForExclusive:
-          (json['required_for_exclusive'] ?? json['required']) == true,
       realName: json['real_name'] as String?,
       idNumberMask: json['id_number_mask'] as String?,
       verifiedAt: json['verified_at'] is int
