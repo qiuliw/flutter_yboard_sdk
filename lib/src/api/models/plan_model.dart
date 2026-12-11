@@ -37,6 +37,7 @@ class PlanModel with _$PlanModel {
     @JsonKey(name: 'transfer_enable') required double transferEnable,
     required String name,
     List<String>? tags,
+    @Default({}) Map<String, String> ipCountries,
     @JsonKey(name: 'speed_limit') int? speedLimit,
     @JsonKey(fromJson: _intToBool, toJson: _boolToInt) required bool show,
     String? content,

@@ -21,11 +21,12 @@ class XBoardOrderAdapter implements OrderApi {
   }
 
   @override
-  Future<String> createOrder(int planId, String period, {String? couponCode}) async {
+  Future<String> createOrder(int planId, String period, {String? couponCode, String? ipCountry}) async {
     final response = await _api.createOrder(
       planId: planId,
       period: period,
       couponCode: couponCode,
+      ipCountry: ipCountry,
     );
     if (response.data == null) throw Exception('Order creation failed: no data returned');
     return response.data!;

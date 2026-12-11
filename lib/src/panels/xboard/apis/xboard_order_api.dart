@@ -51,12 +51,14 @@ class XBoardOrderApi {
     required int planId,
     required String period,
     String? couponCode,
+    String? ipCountry,
   }) async {
     try {
       final request = CreateOrderRequest(
         planId: planId,
         period: period,
         couponCode: couponCode,
+        ipCountry: ipCountry,
       );
 
       final result = await _httpService.postRequest(

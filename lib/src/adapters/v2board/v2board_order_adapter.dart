@@ -20,7 +20,8 @@ class V2BoardOrderAdapter implements OrderApi {
   }
 
   @override
-  Future<String> createOrder(int planId, String period, {String? couponCode}) async {
+  Future<String> createOrder(int planId, String period, {String? couponCode, String? ipCountry}) async {
+    if (ipCountry != null) throw UnsupportedError('V2Board does not support IP country selection');
     final response = await _api.createOrder(
       planId: planId,
       period: period,

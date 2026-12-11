@@ -43,6 +43,7 @@ class CreateOrderRequest with _$CreateOrderRequest {
     @JsonKey(name: 'plan_id') required int planId,
     required String period,
     @JsonKey(name: 'coupon_code') String? couponCode,
+    @JsonKey(name: 'ip_country', includeIfNull: false) String? ipCountry,
   }) = _CreateOrderRequest;
 
   factory CreateOrderRequest.fromJson(Map<String, dynamic> json) => _$CreateOrderRequestFromJson(json);

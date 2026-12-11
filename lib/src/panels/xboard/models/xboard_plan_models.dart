@@ -34,6 +34,12 @@ bool _intToBool(dynamic value) {
 
 int? _boolToInt(bool? value) => value == null ? null : (value ? 1 : 0);
 
+Map<String, String> _ipCountriesFromJson(List<dynamic>? value) => {
+  for (final country in value ?? const [])
+    (country as Map<String, dynamic>)['code'] as String:
+        country['name'] as String,
+};
+
 @freezed
 class Plan with _$Plan {
   const factory Plan({
@@ -42,6 +48,8 @@ class Plan with _$Plan {
     @JsonKey(name: 'transfer_enable') required double transferEnable,
     required String name,
     List<String>? tags,
+    @JsonKey(name: 'ip_countries', fromJson: _ipCountriesFromJson, includeToJson: false)
+    @Default({}) Map<String, String> ipCountries,
     @JsonKey(name: 'speed_limit') int? speedLimit,
     @JsonKey(fromJson: _intToBool, toJson: _boolToInt) required bool show,
     String? content,
