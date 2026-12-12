@@ -40,6 +40,27 @@ Map<String, String> _ipCountriesFromJson(List<dynamic>? value) => {
         country['name'] as String,
 };
 
+Object? _readIpCountries(Map<dynamic, dynamic> json, String key) =>
+    json['ip_countries'];
+
+Map<String, Map<String, double>> _ipCountryPricesFromJson(List<dynamic>? value) {
+  final result = <String, Map<String, double>>{};
+  for (final country in value ?? const []) {
+    final prices = country['prices'];
+    if (prices is! Map<String, dynamic>) continue;
+
+    final regionalPrices = <String, double>{};
+    for (final entry in prices.entries) {
+      final price = _priceFromJson(entry.value);
+      if (price != null && price.isFinite && price > 0) {
+        regionalPrices[entry.key] = price;
+      }
+    }
+    if (regionalPrices.isNotEmpty) result[country['code'] as String] = regionalPrices;
+  }
+  return result;
+}
+
 @freezed
 class Plan with _$Plan {
   const factory Plan({
@@ -50,6 +71,8 @@ class Plan with _$Plan {
     List<String>? tags,
     @JsonKey(name: 'ip_countries', fromJson: _ipCountriesFromJson, includeToJson: false)
     @Default({}) Map<String, String> ipCountries,
+    @JsonKey(readValue: _readIpCountries, fromJson: _ipCountryPricesFromJson, includeToJson: false)
+    @Default({}) Map<String, Map<String, double>> ipCountryPrices,
     @JsonKey(name: 'speed_limit') int? speedLimit,
     @JsonKey(fromJson: _intToBool, toJson: _boolToInt) required bool show,
     String? content,

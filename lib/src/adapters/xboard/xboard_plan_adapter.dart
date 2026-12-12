@@ -37,6 +37,7 @@ class XBoardPlanAdapter implements PlanApi {
       name: plan.name,
       tags: plan.tags,
       ipCountries: plan.ipCountries,
+      ipCountryPrices: plan.ipCountryPrices,
       speedLimit: plan.speedLimit,
       show: plan.show,
       content: plan.content,

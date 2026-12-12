@@ -38,6 +38,7 @@ class PlanModel with _$PlanModel {
     required String name,
     List<String>? tags,
     @Default({}) Map<String, String> ipCountries,
+    @Default({}) Map<String, Map<String, double>> ipCountryPrices,
     @JsonKey(name: 'speed_limit') int? speedLimit,
     @JsonKey(fromJson: _intToBool, toJson: _boolToInt) required bool show,
     String? content,
